@@ -133,3 +133,7 @@ Output:
 - DLL load/unload events are unavoidable but appear as normal DLL lifecycle. Use DLL names and paths that blend into the target environment.
 - The DLL is automatically removed from the PEB module list after execution. No manual cleanup required.
 - Pairs with `ghost-write` for a full drop-execute-cleanup chain: ghost-write drops the DLL via paging I/O, ghost-load executes and auto-unloads it.
+
+## License
+
+MIT
