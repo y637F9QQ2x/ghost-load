@@ -1,0 +1,34 @@
+{
+  "name": "ghost-load",
+  "version": "1.0.0",
+  "command_name": "ghost-load",
+  "extension_author": "Kazuma Matsumoto",
+  "original_author": "Kazuma Matsumoto",
+  "repo_url": "https://github.com/y637F9QQ2x/ghost-load",
+  "help": "Thread pool deferred DLL execution with automatic post-callback unload.",
+  "long_help": "Loads a DLL and executes it on an existing thread pool worker thread via TpAllocWork/TpPostWork, then schedules automatic unload through TpCallbackUnloadDllOnCompletion. The DLL disappears from the PEB module list after the callback returns. No CreateThread, no APC, no context manipulation. Zero ETW-TI kernel events generated.\n\nUsage:\n  ghost-load <dll_path> <export_name>\n\nArguments:\n  dll_path     - Full path to the DLL on the target (e.g. C:\\Users\\Public\\payload.dll)\n  export_name  - Export function name to call after DLL_PROCESS_ATTACH (empty string for DllMain-only execution)\n\nExamples:\n  ghost-load C:\\Users\\Public\\payload.dll \"\"\n  ghost-load C:\\Users\\Public\\payload.dll RunPayload\n\nOutput:\n  Success: OK <base_address>\n  Failure: e1: 0x<status> (pool setup) or e2: 0x<status> (DLL load/export)",
+  "entrypoint": "go",
+  "depends_on": "coff-loader",
+  "init": "",
+  "files": [
+    {
+      "os": "windows",
+      "arch": "amd64",
+      "path": "ghost_load.x64.o"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "dll_path",
+      "desc": "Full path to the DLL on the target",
+      "type": "string",
+      "optional": false
+    },
+    {
+      "name": "export_name",
+      "desc": "Export function name to call (empty string for DllMain-only)",
+      "type": "string",
+      "optional": false
+    }
+  ]
+}
